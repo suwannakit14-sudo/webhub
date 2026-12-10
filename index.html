@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="WebHub — ศูนย์รวมเว็บไซต์และเครื่องมือออนไลน์ที่จำเป็น ค้นหา จัดหมวดหมู่ และบันทึกเว็บโปรดไว้ในที่เดียว">
+  <title>WebHub — Everything in One Place</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="WebHub home"><span class="brand-mark">W</span><span>Web<span class="brand-accent">Hub</span><small>EVERYTHING IN ONE PLACE</small></span></a>
+    <nav class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">☼</button>
+      <button class="icon-btn" id="settingsBtn" aria-label="ตั้งค่า" title="ตั้งค่า">⚙</button>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR DIGITAL STARTING POINT</div>
+      <h1>ทุกเว็บไซต์ที่จำเป็น<br><span>อยู่ในที่เดียว</span></h1>
+      <p class="hero-copy">ค้นพบเครื่องมือ เว็บไซต์ และแหล่งความรู้ที่คุณต้องใช้ในทุกวัน<br class="desktop-only"> จัดระเบียบโลกออนไลน์ของคุณให้ง่ายขึ้นด้วย WebHub</p>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="ค้นหาเว็บไซต์ เครื่องมือ หรือหมวดหมู่..." autocomplete="off" aria-label="ค้นหาเว็บไซต์">
+        <kbd>/</kbd>
+        <button id="clearSearch" class="clear-search" aria-label="ล้างการค้นหา">×</button>
+      </div>
+      <div class="search-hint"><span>แนะนำ:</span> <button class="hint" data-query="AI">AI</button><button class="hint" data-query="developer">Developer</button><button class="hint" data-query="แปลภาษา">แปลภาษา</button><button class="hint" data-query="PDF">PDF</button></div>
+    </section>
+
+    <section class="stats-row" aria-label="สถิติ">
+      <div class="stat"><strong id="siteCount">0</strong><span>เว็บไซต์ในคลัง</span></div>
+      <div class="stat"><strong id="categoryCount">0</strong><span>หมวดหมู่</span></div>
+      <div class="stat"><strong id="favoriteCount">0</strong><span>รายการโปรด</span></div>
+      <div class="stat"><strong id="recentCount">0</strong><span>เข้าชมล่าสุด</span></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><span class="section-kicker">QUICK ACCESS</span><h2>ทางลัดของคุณ</h2></div><button class="text-btn" id="manageShortcuts">จัดการรายการ ↗</button></div>
+      <div class="quick-grid" id="quickGrid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><span class="section-kicker">EXPLORE</span><h2>เลือกตามหมวดหมู่</h2></div><span class="muted" id="categoryLabel">ทุกหมวดหมู่</span></div>
+      <div class="category-strip" id="categoryStrip"></div>
+    </section>
+
+    <section class="section-block directory-section" id="directory">
+      <div class="section-heading directory-heading">
+        <div><span class="section-kicker">DISCOVER</span><h2 id="directoryTitle">เว็บไซต์ทั้งหมด</h2><p class="muted" id="resultText">คัดสรรเว็บไซต์ที่มีประโยชน์สำหรับคุณ</p></div>
+        <div class="directory-controls">
+          <select id="sortSelect" aria-label="เรียงลำดับ"><option value="popular">แนะนำ</option><option value="az">ชื่อ A–Z</option><option value="za">ชื่อ Z–A</option></select>
+          <button class="primary-btn" id="addSiteBtn">＋ เพิ่มเว็บไซต์</button>
+        </div>
+      </div>
+      <div class="site-grid" id="siteGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>ไม่พบเว็บไซต์ที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหา หรือเพิ่มเว็บไซต์นี้ลงใน WebHub</p><button class="primary-btn" id="emptyAddBtn">＋ เพิ่มเว็บไซต์ใหม่</button></div>
+      <div class="load-more-wrap"><button class="secondary-btn hidden" id="loadMoreBtn">แสดงเพิ่มเติม</button></div>
+    </section>
+
+    <section class="section-block lower-grid">
+      <div class="panel">
+        <div class="section-heading compact"><div><span class="section-kicker">DAILY PICK</span><h2>เว็บไซต์แนะนำวันนี้</h2></div><span class="sparkle">✦</span></div>
+        <div id="dailyPick"></div>
+      </div>
+      <div class="panel">
+        <div class="section-heading compact"><div><span class="section-kicker">RECENTLY VISITED</span><h2>เข้าชมล่าสุด</h2></div><button class="text-btn" id="clearRecent">ล้าง</button></div>
+        <div id="recentList" class="recent-list"></div>
+      </div>
+    </section>
+
+    <footer><a class="footer-brand" href="#">WebHub<span>.</span></a><p>จัดระเบียบโลกออนไลน์ของคุณ · Built for curious minds</p><div class="footer-links"><button id="exportBtn">ส่งออกข้อมูล</button><button id="importBtn">นำเข้าข้อมูล</button><button id="aboutBtn">เกี่ยวกับ WebHub</button></div><small>WebHub ไม่ได้เป็นเจ้าของหรือรับรองเว็บไซต์ภายนอก โปรดตรวจสอบ URL ก่อนใช้งาน</small></footer>
+  </main>
+
+  <dialog id="siteDialog" class="modal">
+    <form method="dialog" id="siteForm">
+      <div class="modal-head"><div><span class="section-kicker">CUSTOM DIRECTORY</span><h2 id="formTitle">เพิ่มเว็บไซต์ใหม่</h2></div><button class="icon-btn close-btn" value="cancel" aria-label="ปิด">×</button></div>
+      <label>ชื่อเว็บไซต์<input id="siteName" required maxlength="48" placeholder="เช่น My Website"></label>
+      <label>URL เว็บไซต์<input id="siteUrl" required type="url" placeholder="https://example.com"></label>
+      <label>คำอธิบาย<input id="siteDescription" maxlength="100" placeholder="เว็บไซต์นี้ใช้ทำอะไร"></label>
+      <label>หมวดหมู่<select id="siteCategory"><option value="utilities">เครื่องมือออนไลน์</option><option value="search">ค้นหาและข้อมูล</option><option value="developer">เทคโนโลยีและนักพัฒนา</option><option value="design">ออกแบบและสร้างสรรค์</option><option value="learning">การศึกษา</option><option value="productivity">ทำงานและผลิตภาพ</option><option value="security">ความปลอดภัยและเครือข่าย</option><option value="media">ความบันเทิง</option><option value="thailand">เว็บไซต์ไทย</option><option value="custom">อื่น ๆ</option></select></label>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="cancelForm">ยกเลิก</button><button type="submit" class="primary-btn">บันทึกเว็บไซต์</button></div>
+      <p class="form-note">เว็บไซต์ที่เพิ่มจะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้</p>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog"><div class="modal-head"><div><span class="section-kicker">PREFERENCES</span><h2>ตั้งค่า WebHub</h2></div><button class="icon-btn close-btn" value="cancel">×</button></div>
+      <div class="setting-row"><div><b>เปิดลิงก์ในแท็บใหม่</b><small>แนะนำเพื่อไม่ให้ออกจาก WebHub</small></div><label class="switch"><input type="checkbox" id="newTabToggle" checked><span></span></label></div>
+      <div class="setting-row"><div><b>แสดงทางลัด</b><small>เว็บไซต์ที่ปักหมุดไว้ด้านบน</small></div><label class="switch"><input type="checkbox" id="quickToggle" checked><span></span></label></div>
+      <div class="setting-row"><div><b>ล้างข้อมูลทั้งหมด</b><small>ลบรายการโปรด ประวัติ และเว็บที่เพิ่มเอง</small></div><button type="button" class="danger-btn" id="resetBtn">รีเซ็ต</button></div>
+      <p class="form-note">การตั้งค่าและข้อมูลส่วนตัวเก็บใน LocalStorage ของเบราว์เซอร์ ไม่ได้ส่งไปยังเซิร์ฟเวอร์</p>
+    </form>
+  </dialog>
+
+  <dialog id="aboutDialog" class="modal">
+    <form method="dialog"><div class="modal-head"><div><span class="section-kicker">ABOUT THIS PROJECT</span><h2>WebHub คืออะไร?</h2></div><button class="icon-btn close-btn" value="cancel">×</button></div>
+      <p class="about-copy">WebHub เป็นหน้าเริ่มต้นสำหรับค้นหาและจัดระเบียบเว็บไซต์ที่มีประโยชน์ รวมเครื่องมือสำหรับการเรียน การทำงาน การพัฒนาเว็บ และการใช้งานทั่วไปไว้ในที่เดียว</p>
+      <div class="about-points"><span>✓ ไม่ต้องสมัครสมาชิก</span><span>✓ ใช้งานฟรี</span><span>✓ รองรับมือถือและคอมพิวเตอร์</span><span>✓ เพิ่มเว็บและบันทึกเว็บโปรดได้</span><span>✓ โฮสต์บน GitHub Pages ได้</span></div>
+      <p class="form-note">WebHub เป็นโปรเจกต์ไดเรกทอรีอิสระ ลิงก์ภายนอกเป็นของผู้ให้บริการแต่ละราย</p>
+    </form>
+  </dialog>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
